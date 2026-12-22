@@ -132,7 +132,8 @@ pub fn build_custom_resolver_cloudflare_doh(
 }
 
 impl DnsResolver {
-    #[cfg(any(test, feature = "test-util"))]
+    /// Creates a DNS resolver that tries each lookup in turn, each for at most
+    /// its timeout, until one succeeds.
     pub fn new_custom(lookup_options: Vec<(Box<dyn DnsLookup>, Duration)>) -> Self {
         let lookup_options = lookup_options
             .into_iter()
